@@ -51,15 +51,17 @@ class LayoutCard extends LitElement {
       layoutElement.setConfig?.(viewConfig);
       // hui-masonry-view spreads path in render(), which runs as soon as it's connected
       (layoutElement as any).path = [];
-      this._layoutElement = layoutElement;
-      await this._createCards();
-      this._layoutElement.hass = this.hass;
-      this._layoutElement.narrow = false;
-      this._layoutElement.lovelace = {
+      // hui-masonry-view reads these as soon as it's connected, which happens
+      // while the cards are still being created
+      layoutElement.hass = this.hass;
+      layoutElement.narrow = false;
+      layoutElement.lovelace = {
         ...this._getLovelace(),
         editMode: false,
       };
-      this._layoutElement.index = 1;
+      layoutElement.index = 1;
+      this._layoutElement = layoutElement;
+      await this._createCards();
     }
 
     if (changedProperties.has("hass")) {
