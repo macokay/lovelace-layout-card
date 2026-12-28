@@ -178,7 +178,7 @@ class LayoutCardEditor extends LitElement {
       <p>
         See
         <a
-          href="https://github.com/thomasloven/lovelace-layout-card"
+          href="https://github.com/macokay/lovelace-layout-card"
           target="_blank"
           rel="no referrer"
         >layout-card on GitHub</a> for usage instructions.

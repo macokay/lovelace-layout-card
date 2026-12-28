@@ -14,5 +14,5 @@ console.groupCollapsed(
   `%cLAYOUT-CARD ${pjson.version} IS INSTALLED`,
   "color: green; font-weight: bold"
 );
-console.log("Readme:", "https://github.com/thomasloven/lovelace-layout-card");
+console.log("Readme:", "https://github.com/macokay/lovelace-layout-card");
 console.groupEnd();

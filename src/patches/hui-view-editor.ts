@@ -35,7 +35,7 @@ customElements.whenDefined("hui-view-editor").then(() => {
       You have layout-card installed which adds some options to this dialog.<br/>
       Please see 
         <a
-          href="https://github.com/thomasloven/lovelace-layout-card"
+          href="https://github.com/macokay/lovelace-layout-card"
           target="_blank"
           rel="no referrer"
         >layout-card on GitHub</a> for usage instructions.
