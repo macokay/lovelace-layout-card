@@ -1,19 +1,27 @@
 # layout-card
 
-Get more control over the placement of lovelace cards
+Get more control over the placement of cards in Home Assistant dashboards.
 
-## About this fork
+## This project continues here
 
-This is a maintenance fork of [thomasloven/lovelace-layout-card](https://github.com/thomasloven/lovelace-layout-card) by Thomas Lovén, who wrote layout-card. The goal is to keep it working on new Home Assistant releases. Large new features are not planned.
+layout-card was created by [Thomas Lovén](https://github.com/thomasloven). The [original repository](https://github.com/thomasloven/lovelace-layout-card) has had no commits since October 2025, so we have picked the project up here. This is not an official handover, and the credit for layout-card goes to Thomas Lovén.
 
-Added since upstream 2.4.7:
+We will try to help with:
+
+- **Fixes**, first of all to keep layout-card working on new Home Assistant releases
+- **Pull requests**, including ones that are still open in the original repository
+- **Issues**, including problems that are already reported in the original repository
+
+This is done in spare time, so we can't promise how fast it goes. Large new features are not planned.
+
+## New since 2.4.7
 
 - View badges and view header in all layouts
 - Edit controls for badges and header on newer Home Assistant frontends
-- No empty vertical space in columns ([upstream #347](https://github.com/thomasloven/lovelace-layout-card/pull/347) by @adamscybot)
-- No error when a view is closed while still loading ([upstream #351](https://github.com/thomasloven/lovelace-layout-card/pull/351) by @SeoFood)
-- Visibility conditions work on cards inside `layout-card` ([upstream #352](https://github.com/thomasloven/lovelace-layout-card/pull/352) by @SeoFood)
-- Masonry layout works inside `layout-card` ([upstream #355](https://github.com/thomasloven/lovelace-layout-card/pull/355))
+- No empty vertical space in columns ([#347](https://github.com/thomasloven/lovelace-layout-card/pull/347) by @adamscybot)
+- No error when a view is closed while still loading ([#351](https://github.com/thomasloven/lovelace-layout-card/pull/351) by @SeoFood)
+- Visibility conditions work on cards inside `layout-card` ([#352](https://github.com/thomasloven/lovelace-layout-card/pull/352) by @SeoFood)
+- Masonry layout works inside `layout-card` ([#355](https://github.com/thomasloven/lovelace-layout-card/pull/355))
 
 ## Installation
 
@@ -22,6 +30,18 @@ Card and layout names are unchanged, so your dashboards keep working.
 1. If you have the original layout-card installed, remove it in **Settings → Marketplace**.
 2. Choose **Add from link** and paste `https://github.com/macokay/lovelace-layout-card`.
 3. Download layout-card and reload the browser.
+
+## Issues and pull requests
+
+**Found a problem?** [Open an issue](https://github.com/macokay/lovelace-layout-card/issues) with your Home Assistant version, your layout-card version, the smallest YAML that shows the problem and any errors from the browser console.
+
+**Have a fix?** Open a pull request against `master`. Change the files in `src/` and leave `layout-card.js` out, as it is built for each release. Tell us which Home Assistant version you tested on. To build and test:
+
+```bash
+npm ci
+npm run build
+node --test tests/*.test.cjs
+```
 
 ## Quick Start
 
@@ -410,6 +430,8 @@ Example:
 
 ![auto-entities](https://user-images.githubusercontent.com/1299821/111070882-019e0b00-84d4-11eb-8a00-86683d598c3e.png)
 
----
+## Credits
+
+layout-card is written by Thomas Lovén and released under the [MIT license](LICENSE.txt). If you want to thank the original author:
 
 <a href="https://www.buymeacoffee.com/uqD6KHCdJ" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/white_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
