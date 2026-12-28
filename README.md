@@ -1,10 +1,27 @@
 # layout-card
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/custom-components/hacs)
-
 Get more control over the placement of lovelace cards
 
-For installation instructions [see this guide](https://github.com/thomasloven/hass-config/wiki/Lovelace-Plugins).
+## About this fork
+
+This is a maintenance fork of [thomasloven/lovelace-layout-card](https://github.com/thomasloven/lovelace-layout-card) by Thomas Lovén, who wrote layout-card. The goal is to keep it working on new Home Assistant releases. Large new features are not planned.
+
+Added since upstream 2.4.7:
+
+- View badges and view header in all layouts
+- Edit controls for badges and header on newer Home Assistant frontends
+- No empty vertical space in columns ([upstream #347](https://github.com/thomasloven/lovelace-layout-card/pull/347) by @adamscybot)
+- No error when a view is closed while still loading ([upstream #351](https://github.com/thomasloven/lovelace-layout-card/pull/351) by @SeoFood)
+- Visibility conditions work on cards inside `layout-card` ([upstream #352](https://github.com/thomasloven/lovelace-layout-card/pull/352) by @SeoFood)
+- Masonry layout works inside `layout-card` ([upstream #355](https://github.com/thomasloven/lovelace-layout-card/pull/355))
+
+## Installation
+
+Card and layout names are unchanged, so your dashboards keep working.
+
+1. If you have the original layout-card installed, remove it in **Settings → Marketplace**.
+2. Choose **Add from link** and paste `https://github.com/macokay/lovelace-layout-card`.
+3. Download layout-card and reload the browser.
 
 ## Quick Start
 
