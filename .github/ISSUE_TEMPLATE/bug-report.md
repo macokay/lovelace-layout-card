@@ -1,36 +1,31 @@
 ---
 name: Bug report
-about: For reporting bugs or unexpected behavior
+about: Something does not work as expected
 title: ""
-labels: ""
+labels: "bug"
 assignees: ""
 ---
 
-My Home Assistant version: 2022.XX.X
+**Versions**
 
-Layout-card version (FROM BROWSER CONSOLE):
+- Home Assistant:
+- layout-card (shown in the browser console):
+- Browser or app:
 
-What I am doing:
+**What happens**
 
-What I expected to happen:
+**What you expected**
 
-What happened instead:
-
-**Minimal** steps to reproduce:
+**Smallest YAML that shows the problem**
 
 ```yaml
-# The least ammount of code possible to reproduce my error
 
-# End of code
 ```
 
-Error messages from the browser console:
+**Errors from the browser console**
 
----
+```
 
-**By putting an X in the boxes ([X]) below, I indicate that I:**
+```
 
-- [] Understand that this is a channel for reporting bugs, not a support forum (https://community.home-assistant.io/).
-- [] Have made sure I am using the latest version of the plugin.
-- [] Have followed the troubleshooting steps of the "Common Problems" section of https://github.com/thomasloven/hass-config/wiki/Lovelace-Plugins.
-- [] Understand that leaving one or more boxes unticked or failure to follow the template above may increase the time required to handle my bug-report, or cause it to be closed without further action.
+<!-- Questions about how to set up a dashboard are better asked at https://community.home-assistant.io/ -->
