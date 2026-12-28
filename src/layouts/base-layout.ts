@@ -93,6 +93,7 @@ export class BaseLayout extends LitElement {
           .hass=${this.hass}
           .badges=${this.badges}
           .lovelace=${this.lovelace}
+          .editMode=${editMode}
           .path=${viewPath}
           .config=${header}
         ></hui-view-header>
@@ -107,6 +108,7 @@ export class BaseLayout extends LitElement {
       <hui-view-badges
         .badges=${this.badges}
         .lovelace=${this.lovelace}
+        .editMode=${editMode}
         .path=${[...viewPath, "badges"]}
         show-add-label
       ></hui-view-badges>
