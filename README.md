@@ -225,7 +225,7 @@ The vertical layout accepts the following **card** `view_layout` options:
 The grid layout will give you full controll of your cards by leveraging [CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/).
 
 The grid layout accepts any option starting with `grid-` that works for a Grid Container as well as `grid`, `place-items` and `place-content`.
-The layout options `margin`, `padding` and `height` also apply as for column based layouts.
+The layout options `margin`, `padding`, `height` and `card_margin` also apply as for column based layouts. `card_margin` can not be set inside `mediaquery`.
 
 Furthermore, the special option `mediaquery` can be used to set grid options depending on currently matched [@media rules](https://www.w3schools.com/cssref/css3_pr_mediaquery.asp). This helps immensely in creating fully responsive layouts. \
 Please see the example code accompanying the screen recording below. \
