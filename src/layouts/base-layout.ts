@@ -166,21 +166,32 @@ export class BaseLayout extends LitElement {
   }
 
   _render_fab() {
-    if (!this.lovelace?.editMode === true) return html``;
+    if (!this.lovelace?.editMode) return html``;
+    // Same button as Home Assistant's own masonry view. The spacer keeps it
+    // from covering the menu of the last card.
     return html`
-      <ha-fab .label=${"Add card"} extended @click=${this._addCard}>
-        <ha-icon slot="icon" .icon=${"mdi:plus"}></ha-icon>
-      </ha-fab>
+      <div class="add-card-space"></div>
+      <ha-button class="add-card" size="l" @click=${this._addCard}>
+        <ha-icon slot="start" .icon=${"mdi:plus"}></ha-icon>
+        ${this.hass?.localize("ui.panel.lovelace.editor.edit_card.add") ||
+        "Add card"}
+      </ha-button>
     `;
   }
 
   static get _fab_styles() {
     return css`
-      ha-fab {
+      .add-card-space {
+        height: 72px;
+      }
+      ha-button.add-card {
         position: fixed;
-        right: calc(16px + env(safe-area-inset-right));
-        bottom: calc(16px + env(safe-area-inset-bottom));
+        right: calc(16px + var(--safe-area-inset-right, 0px));
+        bottom: calc(16px + var(--safe-area-inset-bottom, 0px));
+        inset-inline-end: calc(16px + var(--safe-area-inset-right, 0px));
+        inset-inline-start: initial;
         z-index: 1;
+        --ha-button-box-shadow: var(--ha-box-shadow-l);
       }
     `;
   }
