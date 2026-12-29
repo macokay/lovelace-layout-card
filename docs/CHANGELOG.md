@@ -2,6 +2,12 @@
 
 Releases of this maintained version. Earlier releases are listed in the [original repository](https://github.com/thomasloven/lovelace-layout-card/releases).
 
+## 2.6.2 - 2026-12-29
+
+### Fixed
+
+- The visual editor of `gap-card` shows its fields again. It was empty on current Home Assistant versions
+
 ## 2.6.1 - 2026-12-28
 
 ### Fixed
