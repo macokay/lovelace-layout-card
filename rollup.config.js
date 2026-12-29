@@ -15,7 +15,8 @@ export default {
   plugins: [
     nodeResolve(),
     json(),
-    typescript(),
+    // The plugin's default pattern, "*.ts+(|x)", matches nothing with picomatch 2.3.2
+    typescript({ include: ["*.ts", "**/*.ts"] }),
     getBabelOutputPlugin({ presets: ["@babel/preset-env"] }),
     !dev && terser({ format: { comments: false } }),
   ],
