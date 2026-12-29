@@ -40,7 +40,7 @@ Card and layout names are unchanged, so your dashboards keep working.
 ```bash
 npm ci
 npm run build
-node --test tests/*.test.cjs
+npm test
 ```
 
 ## Quick Start
