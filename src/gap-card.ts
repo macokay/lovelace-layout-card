@@ -1,5 +1,6 @@
 import { html, LitElement } from "lit";
 import { property } from "lit/decorators.js";
+import { loadHaForm } from "./helpers";
 class GapCard extends HTMLElement {
   height: number;
   size: number;
@@ -34,27 +35,42 @@ customElements.define("gap-card", GapCard);
   description: "Add a customizable gap in the layout.",
 });
 
+const GAP_CARD_SCHEMA = [
+  {
+    name: "height",
+    selector: { number: { min: 0, mode: "box", unit_of_measurement: "px" } },
+  },
+  { name: "size", selector: { number: { min: 0, mode: "box" } } },
+];
+
 class GapCardEditor extends LitElement {
+  @property() hass;
   @property() _config;
 
   setConfig(config) {
     this._config = config;
   }
 
-  heightChanged(ev) {
-    const config = { ...this._config };
-    delete config.height;
-    if (ev.detail.value) config.height = parseInt(ev.detail.value);
-    this._config = config;
-    this.dispatchEvent(
-      new CustomEvent("config-changed", { detail: { config } })
-    );
+  firstUpdated() {
+    loadHaForm();
   }
 
-  sizeChanged(ev) {
-    const config = { ...this._config };
-    delete config.size;
-    if (ev.detail.value) config.size = parseInt(ev.detail.value);
+  _computeLabel(schema) {
+    return schema.name === "height" ? "Height" : "Layout size";
+  }
+
+  _computeHelper(schema) {
+    return schema.name === "height"
+      ? "Default: 50"
+      : "Height the layout counts with, in units of about 50 px. Default: height / 50";
+  }
+
+  _valueChanged(ev) {
+    ev.stopPropagation();
+    const config = { ...ev.detail.value };
+    for (const key of ["height", "size"]) {
+      if (config[key] === undefined || config[key] === "") delete config[key];
+    }
     this._config = config;
     this.dispatchEvent(
       new CustomEvent("config-changed", { detail: { config } })
@@ -62,19 +78,16 @@ class GapCardEditor extends LitElement {
   }
 
   render() {
+    if (!this.hass || !this._config) return html``;
     return html`
-      <paper-input
-        .label=${"Height (px) (optional)"}
-        type="number"
-        .value=${this._config.height}
-        @value-changed=${this.heightChanged}
-      ></paper-input>
-      <paper-input
-        .label=${"Layout size (optional)"}
-        type="number"
-        .value=${this._config.size}
-        @value-changed=${this.sizeChanged}
-      ></paper-input>
+      <ha-form
+        .hass=${this.hass}
+        .data=${this._config}
+        .schema=${GAP_CARD_SCHEMA}
+        .computeLabel=${this._computeLabel}
+        .computeHelper=${this._computeHelper}
+        @value-changed=${this._valueChanged}
+      ></ha-form>
     `;
   }
 }
